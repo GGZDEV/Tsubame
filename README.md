@@ -28,3 +28,9 @@ Les touches se changent dans les réglages. La manette et le tactile marchent au
 `atelier/` garde les images d'origine et les scripts qui en ont tiré les sprites (`rig.py` pour le héros, `pack.py` pour le reste, `ui.py` pour l'interface). Ce sont des outils de travail, avec des chemins propres à la machine d'origine : ils ne servent pas à construire le jeu.
 
 `teaser/` contient la mise en scène du teaser. Mêmes réserves.
+
+## Mise en ligne
+
+https://tsubame.ggz.ovh est servi par nginx dans Docker (`Dockerfile`, `compose.yaml`, port 3500, recette `deploy/application.json`). L'image relance `construire.py` : ce qui est en ligne vient de `src/` et `images/`.
+
+Le jeu est entièrement statique : pas de secret, pas de base, pas de volume. Records et réglages restent dans le navigateur du joueur.

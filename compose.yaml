@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: ${APP_IMAGE:-tsubame:local}
+    restart: unless-stopped
+    ports:
+      - "192.168.1.236:${TSUBAME_PORT:-3500}:80"
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
